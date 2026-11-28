@@ -21,7 +21,7 @@ const E=(cx,cy,rx,ry)=>{const p=new Path2D();p.ellipse(cx,cy,rx,ry,0,0,6.2832);r
 const add=(sw,p,x,y,r,f,s,w)=>O.push({sw,p,x,y,r:r||0,f,s,w:w||2});
 const pt=(gx,gy,gr,lx,ly)=>{const a=gr*Math.PI/180;return[gx+lx*Math.cos(a)-ly*Math.sin(a),gy+lx*Math.sin(a)+ly*Math.cos(a)]};
 
-/* palettes: warm sunset tones against a deep plum wrap */
+/* palettes: */
 const ROSE={mag:{f:'#e6287a',s:'#8a0c45',h:'#ff8fbf'},cor:{f:'#ff7a2f',s:'#a23a08',h:'#ffc08a'},yel:{f:'#ffc83d',s:'#a97a08',h:'#fff0a0'},red:{f:'#ff1f45',s:'#8a0a22',h:'#ff8fa3'},pnk:{f:'#ff6fae',s:'#b01e63',h:'#ffd0e4'}};
 const LILY={pink:{f:'#f7a3c4',s:'#c01d62',ridge:'#fff4f8',an:'#e07a1c'},gold:{f:'#ffe27a',s:'#d08a10',ridge:'#fffbe0',an:'#c4501c'},red:{f:'#ff5c8a',s:'#b0103f',ridge:'#ffe6ee',an:'#e07a1c'}};
 const CHR={vio:['#2c0d4a','#5a22a0','#9a58e0'],org:['#8a3008','#d9601a','#ffa040'],rub:['#5a0a1e','#d4143f','#ff6b86']};
@@ -68,7 +68,7 @@ const F=[
  ['l',138,252,50,-18,LILY.pink],['l',242,180,48,14,LILY.gold],['l',300,264,40,36,LILY.red]];
 const B=[[128,130,16,-18,'#ff7a45'],[196,96,14,4,'#ffc83d'],[322,205,15,26,'#ff7a45'],[78,230,13,-38,'#ffc83d'],[290,140,14,18,'#ff6fa5']];
 
-/* spread the flowers out slightly */
+/* flowers spread */
 F.forEach(f=>{f[1]=200+(f[1]-200)*1.3;f[2]=235+(f[2]-235)*1.24;f[3]*=.9});
 B.forEach(b=>{b[0]=200+(b[0]-200)*1.3;b[1]=Math.max(100,235+(b[1]-235)*1.24);b[2]*=.9});
 [...F,...B.map(b=>['b',b[0],b[1]])].forEach(f=>{
@@ -81,7 +81,7 @@ function wax(x,y){for(let i=0;i<6;i++){const a=rnd()*6.28,d=rnd()*10;add(1,E(0,0
 for(let i=0;i<30;i++){const a=3.14+rnd()*3.3;wax(200+Math.cos(a)*150*(.72+rnd()*.35),230+Math.sin(a)*125*(.7+rnd()*.35))}
 for(let i=0;i<8;i++)wax(110+rnd()*180,160+rnd()*150);
 
-/* ---- front wrap + bow (no branding) ---- */
+/* ---- front wrap + bow ---- */
 add(0,D('M86 322Q200 368 314 322L278 442L224 550L176 550L122 442Z'),0,0,0,'#7a1652','#d94a8f',2.5);
 add(0,D('M200 356L314 322L278 442L224 550L200 550Z'),0,0,0,'#0b0b0f');
 add(0,D('M130 345L170 520M165 355L190 535M262 350L228 530'),0,0,0,null,'rgba(255,255,255,.22)',2);
@@ -98,7 +98,7 @@ const hi=document.createElement('canvas'),hx=hi.getContext('2d');
 const lo=document.createElement('canvas'),lx=lo.getContext('2d',{willReadFrequently:true});
 const RAMP='.:-=+*xX#%@',reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let zoom=1,T0=performance.now(),rev,W,H,fs,cw,ch,cols,rows,sc,sx,ox,oy,stars=[],shoots=[];
-/* phones (OLED screens) show colors stronger than laptops, so tone them down there. SAT 1 = full color, lower = softer */
+
 const PHONE=matchMedia('(pointer:coarse)').matches||innerWidth<700,SAT=PHONE?.85:1,MB=PHONE?1.8:2.2;
 function size(){
   W=innerWidth;H=innerHeight;const dpr=Math.min(devicePixelRatio||1,2);
